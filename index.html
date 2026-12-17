@@ -2,10 +2,97 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Phyl The Kangogo</title>
     <script type="module" crossorigin src="/phyl.kangogo/assets/index-mGu-l3LK.js"></script>
     <link rel="stylesheet" crossorigin href="/phyl.kangogo/assets/index-vuQTkdtL.css">
+    <style id="mobile-responsiveness-fixes">
+      /* ------------------------------------------------------------------
+         Mobile responsiveness fixes (applied on top of the built CSS).
+         All rules are scoped to small screens / coarse pointers so the
+         desktop layout is untouched.
+      ------------------------------------------------------------------- */
+
+      /* No horizontal overflow caused by 100vw sections (scrollbar) */
+      .section-pinned { width: 100%; }
+      html, body { max-width: 100%; }
+
+      /* iOS Safari: use dynamic viewport height so fixed bars don't
+         clip hero/section content */
+      @supports (height: 100svh) {
+        .section-pinned { height: 100svh; }
+        .min-h-screen { min-height: 100svh; }
+      }
+
+      @media (max-width: 767px) {
+        /* Full-bleed pinned cards: stack instead of floating columns
+           that would overlap the background image */
+        .glass-card { border-radius: 20px; }
+
+        .section-pinned [class*="absolute"][class*="w-[38vw]"],
+        .section-pinned [class*="absolute"][class*="w-[36vw]"] {
+          left: 5vw !important;
+          right: 5vw !important;
+          top: auto !important;
+          bottom: calc(4vh + env(safe-area-inset-bottom)) !important;
+          width: auto !important;
+          min-height: 0 !important;
+          max-height: 62vh;
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+          padding: 1.25rem !important;
+        }
+
+        /* Keep absolutely-positioned quote/text blocks from being
+           clipped or colliding on narrow screens */
+        .section-pinned [class*="max-w-[38vw]"],
+        .section-pinned [class*="max-w-[40vw]"] {
+          max-width: 86vw !important;
+          font-size: 1rem;
+        }
+
+        /* Wide vw-based heading overlays (e.g. max-w-[44vw]) would wrap
+           into unreadable slivers on phones */
+        .section-pinned h1[class*="max-w-["],
+        .section-pinned h2[class*="max-w-["] {
+          max-width: 90vw !important;
+        }
+
+        .section-pinned [class*="absolute"][class*="bottom-8"] {
+          left: 5vw !important;
+          right: 5vw !important;
+          bottom: calc(2.5rem + env(safe-area-inset-bottom)) !important;
+        }
+
+        /* Touch targets: make icon buttons at least 44x44px */
+        button, a, [role="button"], input[type="submit"] {
+          min-height: 44px;
+        }
+
+        /* Prevent iOS auto-zoom when focusing form fields */
+        input, textarea, select { font-size: 16px; }
+
+        /* Respect notched devices */
+        header, nav {
+          padding-left: max(1rem, env(safe-area-inset-left));
+          padding-right: max(1rem, env(safe-area-inset-right));
+        }
+
+        /* Disable hover-only visual states that get "stuck" on tap */
+        .link-hover:after { display: none; }
+        * { -webkit-tap-highlight-color: transparent; }
+      }
+
+      /* Users who prefer reduced motion: disable scroll animations & smooth scroll */
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
